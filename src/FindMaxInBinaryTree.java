@@ -13,9 +13,15 @@ public class FindMaxInBinaryTree {
 
     // TODO: Implement this method – Use recursion
     public int findMax(Node root) {
-        // Your implementation here
-        return 0;
+    if (root == null) {
+        return Integer.MIN_VALUE;
     }
+
+    int leftMax = findMax(root.left);
+    int rightMax = findMax(root.right);
+
+    return Math.max(root.value, Math.max(leftMax, rightMax));
+}
 
     public static void main(String[] args) {
         FindMaxInBinaryTree tree = new FindMaxInBinaryTree();
